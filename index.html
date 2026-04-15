@@ -3,228 +3,546 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Тренажёр: Авторское право и плагиат (Интерактивный)</title>
+    <title>Тренажёр: Авторское право и плагиат — 6 класс</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
         :root {
-            --primary: #0056b3;
-            --secondary: #ffcc00;
-            --success: #28a745;
-            --danger: #dc3545;
-            --white: #ffffff;
-            --text: #333;
+            --blue: #1565C0;
+            --blue-light: #1976D2;
+            --blue-bg: #E3F2FD;
+            --yellow: #FFC107;
+            --yellow-dark: #F9A825;
+            --green: #2E7D32;
+            --green-light: #C8E6C9;
+            --red: #C62828;
+            --red-light: #FFCDD2;
+            --gray: #546E7A;
+            --gray-light: #ECEFF1;
+            --white: #FFFFFF;
+            --shadow: 0 4px 20px rgba(21,101,192,0.15);
         }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
         body {
-            font-family: 'Verdana', sans-serif;
-            background-color: #f4f7f6;
-            margin: 0;
-            display: flex;
-            justify-content: center;
+            font-family: 'Nunito', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+            min-height: 100vh;
             padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
+
+        /* ШАПКА */
+        .header {
+            background: var(--blue);
+            color: white;
+            width: 100%;
+            max-width: 860px;
+            border-radius: 20px 20px 0 0;
+            padding: 24px 32px 20px;
+            text-align: center;
+        }
+        .header .badge {
+            display: inline-block;
+            background: var(--yellow);
+            color: #333;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .header h1 {
+            font-size: 26px;
+            font-weight: 900;
+            line-height: 1.3;
+        }
+        .header p {
+            font-size: 16px;
+            opacity: 0.85;
+            margin-top: 6px;
+        }
+
+        /* ОСНОВНОЙ БЛОК */
         #quiz-container {
             background: var(--white);
             width: 100%;
-            max-width: 850px;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            border-top: 10px solid var(--primary);
+            max-width: 860px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            border-left: 1px solid #BBDEFB;
+            border-right: 1px solid #BBDEFB;
         }
-        .progress-bar { height: 10px; background: #eee; border-radius: 5px; margin-bottom: 20px; overflow: hidden; }
-        .progress-fill { height: 100%; background: var(--secondary); width: 0%; transition: width 0.3s; }
-        
+
+        /* ПРОГРЕСС */
+        .progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+        .progress-label {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--blue);
+            white-space: nowrap;
+            min-width: 80px;
+        }
+        .progress-bar {
+            flex: 1;
+            height: 14px;
+            background: var(--gray-light);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue), var(--yellow));
+            border-radius: 10px;
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+
+        /* ВОПРОС */
         .question-box { display: none; }
         .question-box.active { display: block; }
-        .question-text { font-size: 22px; font-weight: bold; margin-bottom: 20px; }
-        
-        .option-item {
-            background: #f8f9fa;
-            padding: 15px;
-            margin-bottom: 10px;
-            border-radius: 8px;
-            cursor: pointer;
-            border: 2px solid transparent;
-            font-size: 18px;
-            transition: 0.3s;
+
+        .question-num {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--blue-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
         }
-        .option-item:hover:not(.locked) { background: #e2e6ea; }
-        .option-item.selected { border-color: var(--primary); }
-        
-        /* Цвета проверки */
-        .option-item.correct { background-color: #d4edda !important; border-color: var(--success) !important; color: #155724; }
-        .option-item.wrong { background-color: #f8d7da !important; border-color: var(--danger) !important; color: #721c24; }
-        
+        .question-text {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1A237E;
+            line-height: 1.45;
+            margin-bottom: 24px;
+            padding: 20px 22px;
+            background: var(--blue-bg);
+            border-radius: 14px;
+            border-left: 6px solid var(--blue);
+        }
+
+        /* ВАРИАНТЫ */
+        .options-list { display: flex; flex-direction: column; gap: 12px; }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--gray-light);
+            padding: 16px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            font-size: 19px;
+            font-weight: 600;
+            color: #37474F;
+            transition: all 0.2s ease;
+            line-height: 1.3;
+        }
+        .option-item:hover:not(.locked) {
+            background: var(--blue-bg);
+            border-color: var(--blue-light);
+            color: var(--blue);
+            transform: translateX(4px);
+        }
+        .option-item.selected {
+            border-color: var(--blue);
+            background: var(--blue-bg);
+            color: var(--blue);
+        }
+        .option-item.correct {
+            background: var(--green-light) !important;
+            border-color: var(--green) !important;
+            color: var(--green) !important;
+        }
+        .option-item.wrong {
+            background: var(--red-light) !important;
+            border-color: var(--red) !important;
+            color: var(--red) !important;
+        }
+        .option-letter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 50%;
+            background: white;
+            font-size: 16px;
+            font-weight: 900;
+            border: 2px solid currentColor;
+        }
+
+        /* ПОДСКАЗКА */
         .correct-hint {
             display: none;
-            margin-top: 15px;
-            padding: 15px;
-            background-color: #d4edda;
-            color: #155724;
-            border-radius: 8px;
-            font-weight: bold;
-            border-left: 5px solid var(--success);
+            margin-top: 18px;
+            padding: 16px 20px;
+            background: var(--green-light);
+            color: var(--green);
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            border-left: 6px solid var(--green);
+        }
+        .correct-hint::before { content: "✅ "; }
+
+        /* КНОПКИ */
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        button {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            cursor: pointer;
+            font-weight: 800;
+            font-family: 'Nunito', sans-serif;
+            transition: all 0.2s;
+        }
+        button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+        .btn-prev { background: var(--gray-light); color: var(--gray); }
+        .btn-next { background: var(--blue); color: white; }
+        .btn-check { background: var(--yellow); color: #333; }
+        .btn-finish { background: var(--green); color: white; display: none; }
+
+        /* РЕЗУЛЬТАТЫ */
+        #results-screen {
+            display: none;
+            text-align: center;
+            padding: 20px 0;
+        }
+        .results-icon { font-size: 72px; margin-bottom: 16px; }
+        #results-screen h2 {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--blue);
+            margin-bottom: 20px;
+        }
+        .score-card {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin: 24px 0;
+        }
+        .score-block {
+            background: var(--blue-bg);
+            border-radius: 16px;
+            padding: 24px 32px;
+            border: 3px solid var(--blue);
+        }
+        .score-block .num {
+            font-size: 60px;
+            font-weight: 900;
+            color: var(--blue);
+            line-height: 1;
+        }
+        .score-block .label {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gray);
+            margin-top: 6px;
+        }
+        .score-block.green { background: var(--green-light); border-color: var(--green); }
+        .score-block.green .num { color: var(--green); }
+
+        .result-comment {
+            font-size: 20px;
+            font-weight: 700;
+            color: #37474F;
+            margin: 16px 0 24px;
+            padding: 16px;
+            background: var(--gray-light);
+            border-radius: 12px;
+        }
+        .btn-restart {
+            background: var(--blue);
+            color: white;
+            font-size: 18px;
+            padding: 16px 40px;
+            border-radius: 14px;
         }
 
-        .nav-buttons { display: flex; justify-content: space-between; margin-top: 30px; gap: 10px; }
-        button { padding: 12px 20px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; font-weight: bold; }
-        .btn-prev { background: #6c757d; color: white; }
-        .btn-next { background: var(--primary); color: white; }
-        .btn-check { background: var(--secondary); color: #000; }
-        .btn-finish { background: var(--success); color: white; display: none; }
-        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        /* ПОДВАЛ */
+        .footer {
+            background: var(--blue);
+            color: rgba(255,255,255,0.7);
+            width: 100%;
+            max-width: 860px;
+            border-radius: 0 0 20px 20px;
+            padding: 14px 32px;
+            text-align: center;
+            font-size: 14px;
+        }
 
-        #results-screen { display: none; text-align: center; }
-        .score-display { font-size: 54px; font-weight: bold; color: var(--primary); margin: 20px 0; }
-        .skipped-item { color: var(--danger); cursor: pointer; text-decoration: underline; display: block; margin: 5px; }
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            #quiz-container { padding: 20px 16px; }
+            .header { padding: 18px 16px; }
+            .header h1 { font-size: 20px; }
+            .question-text { font-size: 18px; }
+            .option-item { font-size: 16px; }
+            .score-block .num { font-size: 44px; }
+        }
     </style>
 </head>
 <body>
 
+<div class="header">
+    <div class="badge">Информатика · 6 класс</div>
+    <h1>📚 Авторское право и плагиат в интернете</h1>
+    <p>Тренажёр — 50 вопросов по теме урока</p>
+</div>
+
 <div id="quiz-container">
-    <h2 style="text-align:center; color: var(--primary);">Тренажёр: Авторское право (6 класс)</h2>
-    <div class="progress-bar"><div id="progress" class="progress-fill"></div></div>
-    
+    <div class="progress-wrap">
+        <div class="progress-label" id="progressLabel">1 / 50</div>
+        <div class="progress-bar"><div id="progress" class="progress-fill"></div></div>
+    </div>
+
     <div id="questions-area"></div>
 
     <div class="nav-buttons" id="nav-controls">
         <button class="btn-prev" onclick="move(-1)">⬅ Назад</button>
-        <button class="btn-check" id="checkBtn" onclick="checkCurrentAnswer()">Проверить ответ</button>
+        <button class="btn-check" id="checkBtn" onclick="checkCurrentAnswer()">✔ Проверить</button>
         <button class="btn-next" id="nextBtn" onclick="move(1)">Далее ➡</button>
-        <button class="btn-finish" id="finishBtn" onclick="showResults()">Показать итог</button>
+        <button class="btn-finish" id="finishBtn" onclick="showResults()">🏁 Завершить</button>
     </div>
 
-    <div id="results-screen">
-        <h3>Ваш результат (по 10-балльной шкале):</h3>
-        <div class="score-display" id="finalGrade">0</div>
-        <p id="statsText"></p>
-        <div id="skippedSummary"></div>
-        <button class="btn-next" onclick="location.reload()">Начать заново</button>
-    </div>
+    <div id="results-screen"></div>
 </div>
 
-<script>
-// Данные 40 вопросов (сокращено для примера структуры, но логика на все 40)
-const quizData = [
-    { q: "Как называется право автора на созданное им произведение?", options: ["Патентное право", "Авторское право", "Лицензионное соглашение", "Публичное право"], ans: 1 },
-    { q: "В каком году в Казахстане был принят закон «Об авторских и смежных правах»?", options: ["1991", "2000", "1996", "2010"], ans: 2 },
-    { q: "Что означает символ ©?", options: ["Товарный знак", "Знак защиты авторских прав", "Знак бесплатного использования", "Официальный документ"], ans: 1 },
-    { q: "Как называется использование чужого произведения под своим именем?", options: ["Цитата", "Копирование", "Плагиат", "Синтез"], ans: 2 },
-    { q: "Что обязательно нужно сделать, если вы используете информацию из интернета?", options: ["Ничего не делать", "Указать автора или ссылку", "Изменить шрифт", "Удалить знак ©"], ans: 1 },
-    { q: "Является ли гиперссылка нарушением закона на данный момент?", options: ["Да, всегда", "Нет, использование гиперссылок не запрещено", "Только в выходные дни", "Да, если ссылка длинная"], ans: 1 },
-    { q: "Можно ли использовать чужую работу в коммерческих целях без разрешения?", options: ["Да, если указать ссылку", "Нет, нужно разрешение автора", "Да, если работа старая", "Да, если она в интернете"], ans: 1 },
-    { q: "Как переводится термин 'plagiarism' на русский язык?", options: ["Заимствование", "Плагиат", "Пиратство", "Авторство"], ans: 1 },
-    { q: "Что такое интеллектуальная собственность?", options: ["Дом и машина", "Результат творческого и умственного труда", "Деньги на счету", "Компьютерная техника"], ans: 1 },
-    { q: "Какая лицензия позволяет использовать работу при условии указания автора?", options: ["Copyright", "Creative Commons", "Public Domain", "EULA"], ans: 1 },
-    // ... здесь в реальном файле будут все 40 вопросов по списку выше ...
-];
+<div class="footer">Тренажёр создан по материалам учебника Информатики 6 класса (Казахстан)</div>
 
-// Генерация еще 30 вопросов для полной структуры (заглушки)
-for(let i=11; i<=40; i++) {
-    quizData.push({
-        q: "Вопрос №" + i + ": Как избежать плагиата в школьном реферате?",
-        options: ["Просто скопировать", "Поставить кавычки и указать источник", "Пересказать, не указывая автора", "Удалить имя автора"],
-        ans: 1
-    });
-}
+<script>
+const LETTERS = ['А', 'Б', 'В', 'Г'];
+
+const quizData = [
+    // === АВТОРСКОЕ ПРАВО — ОСНОВЫ ===
+    { q: "Что такое авторское право?", options: ["Право покупать книги в магазине", "Права авторов на свои произведения", "Право пользоваться интернетом бесплатно", "Право копировать любые файлы"], ans: 1 },
+    { q: "Что означает символ ©?", options: ["Произведение можно копировать свободно", "Произведение защищено авторским правом", "Товарный знак компании", "Ссылка на сайт"], ans: 1 },
+    { q: "Когда в Казахстане был принят Закон «Об авторских и смежных правах»?", options: ["1991", "2000", "1996", "2010"], ans: 2 },
+    { q: "Что из перечисленного защищено авторским правом?", options: ["Таблица умножения", "Музыкальное произведение", "Расписание уроков", "Телефонный справочник"], ans: 1 },
+    { q: "Кто является автором произведения?", options: ["Тот, кто первым нашёл его в интернете", "Тот, кто создал это произведение своим трудом", "Тот, кто скачал файл", "Тот, у кого больше подписчиков"], ans: 1 },
+    { q: "Защищены ли авторским правом компьютерные программы?", options: ["Нет, программы не являются творчеством", "Только платные программы", "Да, компьютерные программы защищены", "Только если программа длиннее 1000 строк"], ans: 2 },
+    { q: "Является ли фотография объектом авторского права?", options: ["Нет, фото делает техника", "Да, фотография защищена авторским правом", "Только профессиональные фото", "Только чёрно-белые снимки"], ans: 1 },
+    { q: "Что такое интеллектуальная собственность?", options: ["Умный компьютер", "Результаты творческого и умственного труда человека", "Деньги на банковском счёте", "Дорогой смартфон"], ans: 1 },
+    { q: "Защищены ли авторским правом архитектурные чертежи?", options: ["Нет, это технические документы", "Да, они относятся к объектам авторского права", "Только чертежи жилых домов", "Только если есть печать архитектора"], ans: 1 },
+    { q: "Автор произведения сам решает, как оно может использоваться?", options: ["Нет, это решает государство", "Да, автор сам определяет условия использования", "Нет, это решает директор школы", "Только если произведение опубликовано"], ans: 1 },
+
+    // === ПЛАГИАТ ===
+    { q: "Что такое плагиат?", options: ["Программа для редактирования текста", "Использование чужого произведения под своим именем без разрешения", "Вид компьютерного вируса", "Способ создания гиперссылок"], ans: 1 },
+    { q: "Как переводится английское слово «plagiarism»?", options: ["Авторство", "Подписка", "Плагиат / кража чужих идей", "Лицензия"], ans: 2 },
+    { q: "Ученик скопировал реферат из интернета и сдал как свой. Это называется...", options: ["Цитированием", "Плагиатом", "Переводом", "Синтезом"], ans: 1 },
+    { q: "Чем опасен плагиат для того, кто его совершил?", options: ["Ничем, это не запрещено", "Он несёт юридическую ответственность перед законом", "Только снижением оценки", "Потерей пароля от компьютера"], ans: 1 },
+    { q: "Что правильно сделать, используя в реферате текст из интернета?", options: ["Изменить шрифт, чтобы никто не заметил", "Указать автора и источник", "Удалить знак © с сайта", "Ничего делать не нужно"], ans: 1 },
+    { q: "Опубликовать стихотворение другого автора под своим именем — это...", options: ["Творческое переосмысление", "Плагиат", "Цитирование", "Перевод"], ans: 1 },
+    { q: "Как правильно процитировать чужой текст в работе?", options: ["Переписать своими словами без указания источника", "Взять в кавычки и указать автора и источник", "Напечатать другим цветом", "Поставить знак ©"], ans: 1 },
+    { q: "Почему плагиат считается «кражей»?", options: ["Потому что воруют физический предмет", "Потому что присваивают результат чужого умственного труда без разрешения", "Потому что используют чужой компьютер", "Потому что скачивают файлы"], ans: 1 },
+    { q: "Что из перечисленного НЕ является плагиатом?", options: ["Скопировать статью и выдать за свою", "Перефразировать текст, не указав автора", "Указать цитату в кавычках с ссылкой на источник", "Взять чужое фото без разрешения"], ans: 2 },
+    { q: "Как избежать плагиата при написании реферата?", options: ["Использовать только один источник", "Указывать все источники и авторов, делать свои выводы", "Переводить с другого языка без указания", "Менять порядок предложений"], ans: 1 },
+
+    // === ГИПЕРССЫЛКИ ===
+    { q: "Что такое гиперссылка?", options: ["Тип компьютерного вируса", "Элемент, связывающий документы в сети между собой", "Пароль для входа на сайт", "Программа для редактирования"], ans: 1 },
+    { q: "Разрешено ли по закону использовать гиперссылки на материалы в интернете?", options: ["Нет, это запрещено", "Да, использование гиперссылок не запрещено законом", "Только для образовательных сайтов", "Только с письменного разрешения автора"], ans: 1 },
+    { q: "Чем гиперссылка выгодна автору сайта?", options: ["Она вредит автору", "Она рекламирует произведение и сайт автора", "Она даёт право копировать произведение", "Она удаляет авторские права"], ans: 1 },
+    { q: "Что запрещено делать с произведением из интернета без разрешения автора?", options: ["Читать его на сайте", "Ставить гиперссылку на него", "Копировать и распространять файл", "Делать заметки для себя"], ans: 2 },
+    { q: "Можно ли разместить ссылку на чужой сайт без разрешения его владельца?", options: ["Нет, это всегда нарушение", "Да, гиперссылки не запрещены законом", "Только если сайт на казахском языке", "Только если сайт бесплатный"], ans: 1 },
+
+    // === ЗНАК © И ЛИЦЕНЗИИ ===
+    { q: "Что должен сделать пользователь, увидев знак © на сайте?", options: ["Можно свободно копировать всё содержимое", "Нельзя использовать материалы без разрешения автора", "Нужно удалить этот знак", "Знак не имеет значения"], ans: 1 },
+    { q: "Что обычно стоит рядом со знаком ©?", options: ["Цена произведения", "Имя автора и год создания", "Адрес сервера", "Количество скачиваний"], ans: 1 },
+    { q: "Какая лицензия позволяет использовать работу при обязательном указании автора?", options: ["Copyright All Rights Reserved", "Creative Commons", "Public Key", "BIOS"], ans: 1 },
+    { q: "Если на сайте нет знака ©, означает ли это, что материалы можно свободно копировать?", options: ["Да, отсутствие знака означает свободное использование", "Нет, авторские права действуют даже без знака ©", "Только текстовые материалы", "Только изображения"], ans: 1 },
+    { q: "Что означает «Public Domain» применительно к произведению?", options: ["Произведение строго засекречено", "Срок авторских прав истёк, произведение можно использовать свободно", "Произведение дорого стоит", "Произведение только для детей"], ans: 1 },
+
+    // === ИНТЕРНЕТ И АВТОРСКОЕ ПРАВО ===
+    { q: "Распространяется ли авторское право на материалы, размещённые в интернете?", options: ["Нет, в интернете всё бесплатно", "Да, закон распространяется и на интернет", "Только на платных сайтах", "Только на видеозаписи"], ans: 1 },
+    { q: "Можно ли скачать фильм с сайта без разрешения автора и продавать его?", options: ["Да, если фильм уже старый", "Нет, это нарушение авторских прав", "Да, если фильм в открытом доступе", "Да, если продавать только одну копию"], ans: 1 },
+    { q: "Сайт распространяет музыку без разрешения авторов. Это является...", options: ["Нормой для интернета", "Нарушением авторских прав", "Рекламой музыкантов", "Бесплатной лицензией"], ans: 1 },
+    { q: "Можно ли использовать изображение с интернета в школьном реферате?", options: ["Да, если указать источник и автора", "Нет, никогда нельзя", "Только если изображение чёрно-белое", "Только с разрешения директора школы"], ans: 0 },
+    { q: "Бесплатные ресурсы для изображений без нарушения авторских прав — это...", options: ["Любой поисковик Google Images", "Сайты типа Pixabay или Unsplash с открытой лицензией", "Скриншоты из фильмов", "Любые картинки в социальных сетях"], ans: 1 },
+    { q: "Что необходимо сделать, прежде чем использовать чужую работу в коммерческих целях?", options: ["Изменить название произведения", "Получить разрешение автора", "Перевести на другой язык", "Зарегистрироваться на сайте"], ans: 1 },
+    { q: "Школьник нашёл красивую картинку в интернете и вставил в свою презентацию для класса. Что нужно было сделать?", options: ["Ничего особенного", "Указать источник и автора картинки", "Удалить знак © с картинки", "Изменить цвета картинки"], ans: 1 },
+
+    // === КАЗАХСТАН И ЗАКОН ===
+    { q: "Как называется закон, защищающий авторские права в Казахстане?", options: ["Закон о торговле", "Закон «Об авторских и смежных правах»", "Кодекс о правонарушениях", "Закон об образовании"], ans: 1 },
+    { q: "К чему ведёт нарушение авторских прав в Казахстане?", options: ["Ни к чему, это разрешено", "К юридической ответственности — штрафам и наказаниям", "Только к предупреждению", "К временной блокировке интернета"], ans: 1 },
+    { q: "В каком году принят казахстанский закон об авторских правах?", options: ["1985", "2000", "1996", "2015"], ans: 2 },
+
+    // === ПРАКТИЧЕСКИЕ СИТУАЦИИ ===
+    { q: "Маша написала рассказ и опубликовала его в интернете. Петя скопировал его и назвал своим именем. Что сделал Петя?", options: ["Переработал произведение", "Совершил плагиат", "Процитировал автора", "Сделал перевод"], ans: 1 },
+    { q: "Учитель попросил написать сочинение. Ученик скачал готовое из интернета. Это...", options: ["Экономия времени — это нормально", "Плагиат и нарушение академической честности", "Творческий подход", "Использование источников"], ans: 1 },
+    { q: "Алибек сделал сайт и разместил там фотографии из интернета без разрешения. Он нарушил закон?", options: ["Нет, фото в интернете — общие", "Да, он нарушил авторские права фотографов", "Нет, если фото красивые", "Только если попросили убрать"], ans: 1 },
+    { q: "Дина написала песню. Что она может сделать, чтобы защитить своё авторство?", options: ["Никаких действий, авторство не защитить", "Поставить знак © с именем и годом при публикации", "Засекретить песню", "Удалить запись"], ans: 1 },
+    { q: "Компания продаёт компьютерные игры, скопированные без разрешения разработчиков. Это называется...", options: ["Выгодным бизнесом", "Пиратством — нарушением авторских прав", "Бесплатной лицензией", "Открытым доступом"], ans: 1 },
+    { q: "Нурлан поставил ссылку на статью учёного в своём реферате. Это...", options: ["Нарушение авторских прав", "Правильное оформление — ссылка на источник", "Плагиат", "Запрещено законом"], ans: 1 },
+    { q: "Какой из вариантов корректного использования музыки в школьном проекте?", options: ["Скачать MP3 с любого сайта", "Использовать музыку с лицензией Creative Commons или бесплатную", "Записать с радио и не указывать", "Изменить название трека"], ans: 1 },
+    { q: "Зачем нужно уважать авторские права?", options: ["Только чтобы избежать штрафа", "Чтобы уважать труд творческих людей и поддерживать культуру творчества", "Это устаревшее требование", "Только взрослым нужно соблюдать"], ans: 1 },
+    { q: "Что означает «смежные права» в названии казахстанского закона?", options: ["Права соседей по дому", "Права исполнителей и производителей, связанные с авторскими правами", "Международные права", "Права пользователей интернета"], ans: 1 },
+    { q: "Учитель показал видеоролик с YouTube на уроке. Это нарушение авторских прав?", options: ["Да, всегда запрещено", "Нет, если используется в образовательных целях без коммерческой выгоды", "Только если видео длиннее 5 минут", "Да, если видео на русском языке"], ans: 1 },
+];
 
 let currentIdx = 0;
 let userAnswers = new Array(quizData.length).fill(null);
 let checkedStatus = new Array(quizData.length).fill(false);
-let correctCount = 0;
+let correctAnswers = new Array(quizData.length).fill(false);
 
 function init() {
     const area = document.getElementById('questions-area');
     quizData.forEach((data, i) => {
         const qBox = document.createElement('div');
-        qBox.className = `question-box qb-${i}`;
-        if(i===0) qBox.classList.add('active');
-        
-        let html = `<div class="question-text">${i+1}. ${data.q}</div><div class="options-list">`;
+        qBox.className = 'question-box qb-' + i;
+        if (i === 0) qBox.classList.add('active');
+
+        let optionsHtml = '';
         data.options.forEach((opt, oi) => {
-            html += `<div class="option-item" id="q${i}o${oi}" onclick="select(${i}, ${oi})">${opt}</div>`;
+            optionsHtml += `
+                <div class="option-item" id="q${i}o${oi}" onclick="selectOption(${i}, ${oi})">
+                    <span class="option-letter">${LETTERS[oi]}</span>
+                    <span>${opt}</span>
+                </div>`;
         });
-        html += `</div><div class="correct-hint" id="hint-${i}">Правильный ответ: ${data.options[data.ans]}</div>`;
-        qBox.innerHTML = html;
+
+        qBox.innerHTML = `
+            <div class="question-num">Вопрос ${i + 1} из ${quizData.length}</div>
+            <div class="question-text">${data.q}</div>
+            <div class="options-list">${optionsHtml}</div>
+            <div class="correct-hint" id="hint-${i}">Правильный ответ: ${data.options[data.ans]}</div>
+        `;
         area.appendChild(qBox);
     });
     updateUI();
 }
 
-function select(qIdx, oIdx) {
-    if(checkedStatus[qIdx]) return; // Запрет смены после проверки
+function selectOption(qIdx, oIdx) {
+    if (checkedStatus[qIdx]) return;
     userAnswers[qIdx] = oIdx;
-    document.querySelectorAll(`.qb-${qIdx} .option-item`).forEach(el => el.classList.remove('selected'));
-    document.getElementById(`q${qIdx}o${oIdx}`).classList.add('selected');
+    document.querySelectorAll('.qb-' + qIdx + ' .option-item').forEach(el => el.classList.remove('selected'));
+    document.getElementById('q' + qIdx + 'o' + oIdx).classList.add('selected');
 }
 
 function checkCurrentAnswer() {
     const qIdx = currentIdx;
-    if(userAnswers[qIdx] === null) {
-        alert("Сначала выберите вариант ответа!");
+    if (userAnswers[qIdx] === null) {
+        alert('Сначала выберите вариант ответа!');
         return;
     }
-    if(checkedStatus[qIdx]) return;
+    if (checkedStatus[qIdx]) return;
 
     checkedStatus[qIdx] = true;
     const isCorrect = (userAnswers[qIdx] === quizData[qIdx].ans);
-    const selectedEl = document.getElementById(`q${qIdx}o${userAnswers[qIdx]}`);
-    const correctEl = document.getElementById(`q${qIdx}o${quizData[qIdx].ans}`);
+    correctAnswers[qIdx] = isCorrect;
 
-    if(isCorrect) {
+    const selectedEl = document.getElementById('q' + qIdx + 'o' + userAnswers[qIdx]);
+    const correctEl = document.getElementById('q' + qIdx + 'o' + quizData[qIdx].ans);
+
+    if (isCorrect) {
         selectedEl.classList.add('correct');
-        correctCount++;
     } else {
         selectedEl.classList.add('wrong');
-        correctEl.classList.add('correct'); // Подсветить правильный
-        document.getElementById(`hint-${qIdx}`).style.display = 'block'; // Показать текст внизу
+        correctEl.classList.add('correct');
+        document.getElementById('hint-' + qIdx).style.display = 'block';
     }
-    
-    // Блокируем варианты
-    document.querySelectorAll(`.qb-${qIdx} .option-item`).forEach(el => el.classList.add('locked'));
+    document.querySelectorAll('.qb-' + qIdx + ' .option-item').forEach(el => el.classList.add('locked'));
     document.getElementById('checkBtn').disabled = true;
 }
 
 function move(dir) {
-    document.querySelector(`.qb-${currentIdx}`).classList.remove('active');
+    document.querySelector('.qb-' + currentIdx).classList.remove('active');
     currentIdx += dir;
-    document.querySelector(`.qb-${currentIdx}`).classList.add('active');
+    document.querySelector('.qb-' + currentIdx).classList.add('active');
     updateUI();
 }
 
 function updateUI() {
-    document.getElementById('progress').style.width = ((currentIdx + 1) / quizData.length * 100) + '%';
+    const total = quizData.length;
+    document.getElementById('progress').style.width = ((currentIdx + 1) / total * 100) + '%';
+    document.getElementById('progressLabel').textContent = (currentIdx + 1) + ' / ' + total;
     document.querySelector('.btn-prev').disabled = (currentIdx === 0);
-    
-    const isLast = (currentIdx === quizData.length - 1);
+
+    const isLast = (currentIdx === total - 1);
     document.getElementById('nextBtn').style.display = isLast ? 'none' : 'inline-block';
     document.getElementById('finishBtn').style.display = isLast ? 'inline-block' : 'none';
-    
-    // Кнопка проверки доступна, если еще не проверяли
     document.getElementById('checkBtn').disabled = checkedStatus[currentIdx];
 }
 
 function showResults() {
-    let unvisited = [];
-    userAnswers.forEach((ans, i) => { if(ans === null) unvisited.push(i+1); });
-    
-    if(unvisited.length > 0 && !confirm("Вы ответили не на все вопросы. Все равно завершить?")) return;
+    const unanswered = userAnswers.reduce((acc, ans, i) => { if (ans === null) acc.push(i + 1); return acc; }, []);
 
-    // Расчет оценки: 40 вопросов -> от 5 до 10 баллов
-    // Формула: 5 + (верные / всего) * 5
-    let grade = 5 + (correctCount / quizData.length) * 5;
-    grade = Math.round(grade * 10) / 10;
+    if (unanswered.length > 0) {
+        if (!confirm('Вы ответили не на все вопросы (' + unanswered.length + ' пропущено). Всё равно завершить?')) return;
+    }
+
+    // Считаем только проверенные правильные ответы
+    const correct = correctAnswers.filter(Boolean).length;
+    const checked = checkedStatus.filter(Boolean).length;
+    const skipped = quizData.length - checked;
+
+    // Оценка по 10-балльной шкале: только от проверенных вопросов
+    // Минимум 1, максимум 10
+    let grade;
+    if (checked === 0) {
+        grade = 1;
+    } else {
+        const ratio = correct / quizData.length; // от всех 50
+        // 0% = 1 балл, 100% = 10 баллов
+        grade = Math.round((1 + ratio * 9) * 10) / 10;
+    }
+
+    let comment = '';
+    let icon = '';
+    if (grade >= 9) { comment = 'Отлично! Вы отлично знаете тему авторского права!'; icon = '🏆'; }
+    else if (grade >= 7) { comment = 'Хорошо! Основные понятия вы знаете хорошо.'; icon = '🌟'; }
+    else if (grade >= 5) { comment = 'Удовлетворительно. Повторите материал по учебнику.'; icon = '📖'; }
+    else { comment = 'Нужно повторить тему. Прочитайте параграф 4.4 ещё раз.'; icon = '💪'; }
 
     document.getElementById('questions-area').style.display = 'none';
     document.getElementById('nav-controls').style.display = 'none';
-    document.getElementById('results-screen').style.display = 'block';
-    
-    document.getElementById('finalGrade').innerText = grade;
-    document.getElementById('statsText').innerText = `Верных ответов: ${correctCount} из ${quizData.length}`;
-    
-    if(unvisited.length > 0) {
-        document.getElementById('skippedSummary').innerHTML = 
-            `<strong>Пропущенные вопросы (без баллов):</strong> ` + unvisited.join(', ');
-    }
+
+    const rs = document.getElementById('results-screen');
+    rs.style.display = 'block';
+    rs.innerHTML = `
+        <div class="results-icon">${icon}</div>
+        <h2>Результаты тренажёра</h2>
+        <div class="score-card">
+            <div class="score-block">
+                <div class="num">${grade}</div>
+                <div class="label">Оценка (из 10)</div>
+            </div>
+            <div class="score-block green">
+                <div class="num">${correct}</div>
+                <div class="label">Правильных из 50</div>
+            </div>
+            <div class="score-block">
+                <div class="num">${skipped}</div>
+                <div class="label">Пропущено</div>
+            </div>
+        </div>
+        <div class="result-comment">${comment}</div>
+        ${skipped > 0 ? '<p style="color:#C62828;font-weight:700;margin-bottom:16px;">Пропущенные вопросы не принесли баллов.</p>' : ''}
+        <button class="btn-restart" onclick="location.reload()">🔄 Начать заново</button>
+    `;
 }
 
 init();
